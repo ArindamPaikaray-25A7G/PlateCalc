@@ -1,33 +1,90 @@
 # 🍽️ PlateCalc
 
-An AI-powered Food Calorie Estimator built using **YOLOv8 Segmentation**, **Streamlit**, and the **USDA FoodData Central API**.
+> **An AI-powered Food Calorie Estimation System built using YOLOv8 Segmentation, OpenCV, Streamlit, and the USDA FoodData Central API.**
+
+PlateCalc detects food items from an image, estimates their quantity using segmentation masks, retrieves nutritional information from the USDA FoodData Central API, and computes the approximate calorie content of the meal.
 
 ---
 
-## 🚀 Features
+># 📸 Demo
+
+## Input Image
+
+The user uploads a food image for analysis.
+
+![Input Image](assets/input.png)
+
+---
+
+## Detection Result
+
+YOLOv8 Segmentation detects the food item and generates the segmentation mask.
+
+![Detection Result](assets/detection.png)
+
+---
+
+## Sample Results
+
+### Result 1
+
+![Result 1](assets/result1.png)
+
+### Result 2
+
+![Result 2](assets/result2.png)
+
+### Result 3
+
+![Result 3](assets/result3.png)
+
+---
+
+The application estimates:
+
+- 🍽️ Food item(s)
+- 📏 Portion size
+- ⚖️ Estimated weight
+- 🔥 Calories
+- 🥩 Protein
+- 🧈 Fat
+- 🌾 Carbohydrates
+## Nutrition Summary
+
+*(Insert screenshot showing calorie cards)*
+
+---
+
+# ✨ Features
 
 - 🍕 Food Detection using YOLOv8 Segmentation
-- 🥗 Portion Size Estimation
+- 🎯 Segmentation Mask Generation
+- 📏 Portion Size Estimation
+- ⚖️ Approximate Weight Estimation
 - 🔥 Calorie Estimation
-- 💪 Nutrition Information (Protein, Fat, Carbohydrates)
-- 🌐 Streamlit Web Application
+- 🥗 Nutrition Information
+  - Protein
+  - Fat
+  - Carbohydrates
+- 🌐 Interactive Streamlit Web Interface
 - 📦 USDA FoodData Central API Integration
 
 ---
 
-## 🛠️ Tech Stack
+# 🛠️ Tech Stack
 
 - Python
 - YOLOv8 (Ultralytics)
 - Streamlit
 - OpenCV
-- Pillow
 - NumPy
+- Pillow
 - Requests
+- USDA FoodData Central API
 
 ---
 
-## 📂 Project Structure
+# 📂 Project Structure
 
 ```text
 PlateCalc
@@ -45,9 +102,125 @@ PlateCalc
 
 ---
 
-## ▶️ How to Run
+# ⚙️ Installation
+
+Clone the repository
+
+```bash
+git clone https://github.com/ArindamPaikaray-25A7G/PlateCalc.git
+```
+
+Move into the project
+
+```bash
+cd PlateCalc
+```
+
+Install dependencies
 
 ```bash
 pip install -r requirements.txt
+```
+
+Run the application
+
+```bash
 streamlit run app.py
 ```
+
+---
+
+# 🔄 Workflow
+
+```
+Input Image
+      │
+      ▼
+YOLOv8 Segmentation
+      │
+      ▼
+Food Detection
+      │
+      ▼
+Mask Processing
+      │
+      ▼
+Portion Size Estimation
+      │
+      ▼
+Weight Estimation
+      │
+      ▼
+USDA FoodData API
+      │
+      ▼
+Nutrition Information
+      │
+      ▼
+Calorie Calculation
+      │
+      ▼
+Final Results
+```
+
+---
+
+# 📊 Example Output
+
+For every detected food item, PlateCalc displays:
+
+- Confidence Score
+- Estimated Weight
+- Calories
+- Protein
+- Fat
+- Carbohydrates
+
+It also generates an overall meal summary.
+
+---
+
+# ⚠️ Current Limitations
+
+- Uses a pretrained YOLOv8 segmentation model rather than a model fine-tuned on FoodSeg103.
+- Portion estimation is based on heuristic methods.
+- Weight estimation is approximate.
+- Accuracy depends on image quality and camera angle.
+
+---
+
+# 🚀 Future Improvements
+
+- Fine-tune YOLOv8 using FoodSeg103.
+- Improve portion estimation using depth information.
+- Support multiple cuisines.
+- Add barcode and nutrition label scanning.
+- Deploy the application online.
+
+---
+
+# 📚 Learning Outcomes
+
+This project helped me learn:
+
+- Computer Vision
+- Image Segmentation
+- OpenCV
+- Streamlit
+- REST APIs
+- Git & GitHub
+- End-to-end AI application development
+
+---
+
+# 👨‍💻 Author
+
+**Arindam Paikaray**
+
+B.Tech Undergraduate
+
+BITS Pilani, Goa Campus
+
+---
+
+# ⭐ If you found this project interesting, consider starring the repository.
