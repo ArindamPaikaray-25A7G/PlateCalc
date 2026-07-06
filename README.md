@@ -182,20 +182,19 @@ It also generates an overall meal summary.
 
 # ⚠️ Current Limitations
 
-- Uses a pretrained YOLOv8 segmentation model rather than a model fine-tuned on FoodSeg103.
-- Portion estimation is based on heuristic methods.
-- Weight estimation is approximate.
-- Accuracy depends on image quality and camera angle.
-
+- The current implementation uses the pretrained **YOLOv8-Seg** model for inference and has **not been fine-tuned on the FoodSeg103 dataset**.
+- FoodSeg103 is a **semantic segmentation** dataset, whereas YOLOv8-Seg is designed for **instance segmentation**. Converting the dataset into the required annotation format requires a dedicated and verified conversion pipeline to preserve annotation correctness.
+- Portion estimation is based on image segmentation and heuristic weight estimation, so calorie values are approximate.
+- Prediction accuracy depends on image quality, lighting conditions, and camera angle.
 ---
 
 # 🚀 Future Improvements
 
-- Fine-tune YOLOv8 using FoodSeg103.
-- Improve portion estimation using depth information.
-- Support multiple cuisines.
-- Add barcode and nutrition label scanning.
-- Deploy the application online.
+- Fine-tune YOLOv8-Seg on FoodSeg103 using a verified semantic-to-instance annotation conversion pipeline.
+- Improve portion estimation using depth estimation or multiple camera views.
+- Support a wider variety of cuisines and regional foods.
+- Deploy the application as a cloud-hosted web application.
+- Optimize inference speed for mobile devices.
 
 ---
 
