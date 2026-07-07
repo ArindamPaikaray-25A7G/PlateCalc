@@ -1,6 +1,12 @@
+from dotenv import load_dotenv
+import os
 import requests
 
-API_KEY = "tKivZLJVe6jdegceNmKYGPHz6gqfE0V8Ej9BVyLc"
+# Load environment variables from .env
+load_dotenv()
+
+# Read API key from .env
+API_KEY = os.getenv("USDA_API_KEY")
 
 
 def get_nutrition(food_name):
